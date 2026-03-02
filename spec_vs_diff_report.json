@@ -1,0 +1,128 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-03-02T03:50:08.257Z",
+  "summary": "The diff implements a comprehensive Instagram-like social photo sharing app with both backend (Motoko actor) and frontend (React/TypeScript) components. Most requirements appear to be implemented, but several specific acceptance criteria cannot be fully verified due to file truncation. The core architecture, data models, authentication, navigation, and UI components are all present. Some specific AC items related to unique username validation, follower/following count modals, and pagination cursor details are uncertain from the truncated diff.",
+  "missing_requirements": [
+    {
+      "requirement": "Usernames are unique; duplicate registration returns an error",
+      "reason": "The backend createProfile and saveCallerUserProfile functions are visible but do not show uniqueness checks for usernames in the truncated backend/main.mo. There is no visible username index or uniqueness validation logic in the shown portion.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "requirement": "Profile update endpoint validates field lengths (bio max 150 chars, display name)",
+      "reason": "The updateProfile function call is referenced in frontend hooks but the backend implementation of updateProfile is truncated and not fully visible to confirm field length validation.",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/hooks/useProfile.ts"
+      ]
+    },
+    {
+      "requirement": "Follower/following counts are clickable and open a list modal",
+      "reason": "FollowerListModal component exists, but the Profile page implementation is omitted from the diff (not shown among added files), so it cannot be confirmed that counts are clickable and open the modal.",
+      "evidence": [
+        "frontend/src/components/FollowerListModal.tsx"
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "requirement": "Post grid is 3-column and clicking a thumbnail opens the post",
+      "reason": "The ProfilePage implementation is not included in the visible diff files, so 3-column grid and click behavior cannot be verified.",
+      "evidence": []
+    },
+    {
+      "requirement": "Pagination works correctly via a cursor or page index for Home Feed and Explore",
+      "reason": "While the frontend hooks pass a page index to getHomeFeed and getExplore, the backend pagination logic is not visible in the truncated backend/main.mo. The actual pagination implementation cannot be confirmed.",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/hooks/usePosts.ts"
+      ]
+    },
+    {
+      "requirement": "Notifications beyond 50 are pruned automatically",
+      "reason": "The notifications system backend code is truncated; the 50-notification limit pruning logic cannot be confirmed from the visible diff.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "requirement": "Caption max 2200 chars validation in backend for posts",
+      "reason": "Backend createPost logic is truncated and caption length validation is not visible in the shown portion of backend/main.mo.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "requirement": "Comment text max 300 chars validation in backend",
+      "reason": "Backend addComment logic is truncated and comment text length validation is not visible in the shown portion of backend/main.mo.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "MixinAuthorization and AccessControl system with admin token initialization",
+      "reason": "The build request specifies Internet Identity authentication only with no third-party auth providers. The backend imports MixinAuthorization and AccessControl modules and the frontend actor hook calls _initializeAccessControlWithSecret with a caffeineAdminToken, which is an additional authorization layer not requested in the build spec.",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/hooks/useActor.ts"
+      ]
+    },
+    {
+      "description": "Dark mode theme support",
+      "reason": "The build request specifies a warm cream/off-white editorial theme but does not mention dark mode. The CSS includes a full .dark theme variant with different color values.",
+      "evidence": [
+        "frontend/src/index.css"
+      ]
+    },
+    {
+      "description": "useQueries.ts re-export barrel file",
+      "reason": "This convenience re-export file was not requested in the build spec but is a minor addition.",
+      "evidence": [
+        "frontend/src/hooks/useQueries.ts"
+      ]
+    }
+  ],
+  "confidence": 0.55,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/components/BottomNav.tsx",
+    "frontend/src/components/FollowButton.tsx",
+    "frontend/src/components/FollowerListModal.tsx",
+    "frontend/src/components/Layout.tsx",
+    "frontend/src/components/MobileHeader.tsx",
+    "frontend/src/components/PostCard.tsx",
+    "frontend/src/components/PostDetailModal.tsx",
+    "frontend/src/components/ProfileSetupModal.tsx",
+    "frontend/src/components/Sidebar.tsx",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useFollow.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useNotifications.ts",
+    "frontend/src/hooks/usePosts.ts",
+    "frontend/src/hooks/useProfile.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/index.css",
+    "frontend/src/lib/utils.ts",
+    "frontend/src/main.tsx",
+    "frontend/src/pages/CreatePostPage.tsx",
+    "frontend/src/pages/EditProfilePage.tsx",
+    "frontend/src/pages/ExplorePage.tsx",
+    "frontend/src/pages/HomePage.tsx",
+    "frontend/src/pages/LandingPage.tsx",
+    "frontend/src/pages/NotificationsPage.tsx",
+    "frontend/src/pages/PostDetailPage.tsx",
+    "frontend/src/pages/ProfilePage.tsx",
+    "frontend/src/utils/urlParams.ts",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}

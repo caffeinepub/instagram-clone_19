@@ -1,0 +1,240 @@
+{
+  "kind": "build_request",
+  "title": "Instagram-like Social Photo Sharing App",
+  "projectName": "SnapCircle",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Implement Internet Identity-based authentication allowing users to sign up, log in, and log out. On first login, prompt the user to create a profile (username, display name, bio, avatar URL).",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "I want to make an app which is similar to instagram"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Users can authenticate via Internet Identity",
+        "New users are prompted to complete their profile on first login",
+        "Authenticated session persists across page reloads",
+        "Users can log out and are redirected to the landing page"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Implement a User Profile data model in the backend storing: principal ID, username (unique), display name, bio (max 150 chars), avatar URL, follower count, following count, and an ordered list of post IDs. Expose CRUD endpoints to get, create, and update profiles.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Profiles are stored and retrievable by principal or username",
+        "Usernames are unique; duplicate registration returns an error",
+        "Profile update endpoint validates field lengths",
+        "Post IDs list is maintained in reverse-chronological order"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Implement a Post data model in the backend with: post ID, author principal, image URL, optional caption (max 2200 chars), timestamp, like count, comment count, and a list of liker principals. Expose endpoints to create a post, delete own post, get post by ID, and list posts by user.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Posts can be created with an image URL and optional caption",
+        "Only the post author can delete their own post",
+        "Posts are returned with author info, like count, and comment count",
+        "Listing posts by user returns them in reverse-chronological order"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Implement a Follow system in the backend. Users can follow or unfollow other users. Store follower/following relationships. Expose endpoints: followUser, unfollowUser, getFollowers, getFollowing, and isFollowing.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A user can follow another user; relationship is persisted",
+        "A user can unfollow; relationship is removed",
+        "Follower and following counts on profiles update accordingly",
+        "isFollowing returns correct boolean for a given pair"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Implement a Home Feed endpoint in the backend that returns paginated posts from users that the authenticated caller follows, sorted by recency (newest first), with a page size of 12.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Feed returns only posts from followed users",
+        "Posts are sorted newest first",
+        "Pagination works correctly via a cursor or page index",
+        "Returns an empty list if the user follows no one"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Implement Likes and Comments in the backend. Users can like/unlike a post. Comments have: comment ID, author principal, post ID, text (max 300 chars), and timestamp. Expose endpoints: likePost, unlikePost, addComment, deleteComment, getComments.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A user can like a post once; liking again has no effect",
+        "Unliking a post removes the like",
+        "Comments can be added to any post and retrieved in order",
+        "Only the comment author can delete their own comment",
+        "Like and comment counts on posts update correctly"
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Implement a Notifications system in the backend. Generate notifications for: new like on own post, new comment on own post, and new follower. Store notifications per user (max 50 most recent). Expose endpoints: getNotifications and markAllRead.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Notifications are created when another user likes, comments, or follows",
+        "getNotifications returns the caller's notifications newest first",
+        "markAllRead marks all notifications as read",
+        "Notifications beyond 50 are pruned automatically"
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "text": "Implement an Explore endpoint in the backend that returns a paginated list of recent posts from all users (not just followed), sorted by recency, with a page size of 12. This powers the discovery/explore page.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Returns posts from all users regardless of follow status",
+        "Posts are sorted newest first",
+        "Pagination via cursor or page index works correctly"
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "text": "Build the frontend app with the following pages and navigation: (1) Landing/Login page for unauthenticated users, (2) Home Feed page showing followed users' posts, (3) Explore page showing all recent posts in a grid, (4) Profile page showing user avatar, bio, follower/following counts, and a post grid, (5) Single Post modal/page with image, caption, likes, and comments, (6) Create Post page/modal for uploading an image URL and caption, (7) Notifications page listing recent activity, (8) Edit Profile page. Use a bottom navigation bar on mobile and a left sidebar on desktop.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All eight pages/views are reachable via navigation",
+        "Unauthenticated users are redirected to the landing page",
+        "Navigation bar highlights the active route",
+        "Responsive layout adapts between mobile (bottom nav) and desktop (sidebar)"
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "text": "Build the Post Card component used in feeds and grids. It displays: the author's avatar and username, the post image, a like button (toggling like/unlike), a comment icon, the like count, the first comment or caption excerpt, and a timestamp. Clicking the image or comment icon opens the full post view.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Like button toggles state optimistically and syncs with backend",
+        "Like count updates in real time after toggling",
+        "Clicking the post image opens the full post view",
+        "Author avatar and username link to the author's profile"
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "text": "Build the Profile page UI. Display the user's avatar, display name, username, bio, follower count, following count, and a grid of their post thumbnails (3 columns). If viewing another user's profile, show a Follow/Unfollow button. If viewing own profile, show an Edit Profile button.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Own profile shows Edit Profile button, not Follow button",
+        "Other profiles show Follow/Unfollow button that updates on click",
+        "Post grid is 3-column and clicking a thumbnail opens the post",
+        "Follower/following counts are clickable and open a list modal"
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "text": "Apply a warm, editorial visual theme across the entire frontend. Use a cream/off-white background, warm charcoal typography, terracotta/amber accent colors for interactive elements, clean sans-serif fonts, generous whitespace, and subtle card shadows. The style should feel modern, warm, and content-forward.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Color palette consistently uses cream backgrounds and terracotta/amber accents",
+        "Typography uses a clean sans-serif font throughout",
+        "Interactive elements (buttons, likes) use accent color on active/hover states",
+        "Cards have subtle shadows with rounded corners for a modern feel"
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "text": "Use the generated app logo image (assets/generated/snapcircle-logo.dim_256x256.png) in the top navigation bar and landing page header.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Logo appears in the sidebar header on desktop",
+        "Logo appears in the top bar on mobile",
+        "Logo appears prominently on the landing/login page"
+      ]
+    }
+  ],
+  "constraints": [
+    "All backend logic must reside in a single Motoko actor (backend/main.mo)",
+    "Authentication must use Internet Identity only; no third-party auth providers",
+    "Do not use external databases; all state must be stored in Motoko actor stable variables",
+    "Image uploads are URL-based only; no binary blob storage in the backend",
+    "Do not edit files under frontend/src/hooks/ or frontend/src/components/ui"
+  ],
+  "nonGoals": [
+    "Video upload or video playback support",
+    "Real-time push notifications or WebSocket-based live updates",
+    "Stories or ephemeral content features",
+    "Direct messaging between users",
+    "Hashtag or mention indexing and search",
+    "External image CDN or file upload service integration",
+    "Stripe payments or monetization features"
+  ],
+  "imageRequirements": {
+    "required": [
+      "Minimalist circular logo mark with an abstract camera aperture or sun-burst shape in terracotta and warm amber on a cream background, wordmark 'SnapCircle' in clean sans-serif below (snapcircle-logo.dim_256x256.png)"
+    ],
+    "edits": []
+  }
+}

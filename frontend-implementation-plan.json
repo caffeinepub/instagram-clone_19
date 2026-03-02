@@ -1,0 +1,203 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Instagram-like Social Photo Sharing App Frontend",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Implement Internet Identity authentication with profile creation on first login",
+      "acceptanceCriteria": [
+        "Users can authenticate via Internet Identity",
+        "New users are prompted to complete their profile on first login",
+        "Authenticated session persists across page reloads",
+        "Users can log out and are redirected to the landing page"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add authentication guards to protect authenticated routes. Redirect unauthenticated users to landing page. Use the authorization component to handle Internet Identity authentication and profile setup flow."
+        },
+        {
+          "path": "frontend/src/pages/LandingPage.tsx",
+          "operation": "create",
+          "description": "Create landing page for unauthenticated users with login button using Internet Identity. Display the generated logo from frontend/public/assets/generated/snapcircle-logo.dim_256x256.png. Include a welcome message and call-to-action to sign in."
+        },
+        {
+          "path": "frontend/src/components/ProfileSetupModal.tsx",
+          "operation": "create",
+          "description": "Create modal component to prompt new users to complete their profile (username, display name, bio, avatar URL) on first login. Call saveCallerUserProfile from backend. Use the authorization component's profile setup pattern to prevent modal flash by checking isFetched state."
+        },
+        {
+          "path": "frontend/src/hooks/useProfile.ts",
+          "operation": "create",
+          "description": "Create React Query hooks for profile operations: useGetCallerUserProfile, useSaveCallerUserProfile, useGetProfile. Follow the authorization component's pattern to prevent profile setup modal flash by properly handling actor dependency and isFetched state."
+        }
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "summary": "Build frontend app structure with eight main pages and responsive navigation",
+      "acceptanceCriteria": [
+        "All eight pages/views are reachable via navigation",
+        "Unauthenticated users are redirected to the landing page",
+        "Navigation bar highlights the active route",
+        "Responsive layout adapts between mobile (bottom nav) and desktop (sidebar)"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Set up React Router with routes for all eight pages: Landing (/), Home Feed (/home), Explore (/explore), Profile (/profile/:username), Single Post (/post/:id), Create Post (/create), Notifications (/notifications), Edit Profile (/settings). Wrap authenticated routes with auth guard component."
+        },
+        {
+          "path": "frontend/src/components/Layout.tsx",
+          "operation": "create",
+          "description": "Create main layout component with responsive navigation. Display sidebar navigation on desktop (left side) and bottom navigation bar on mobile. Include logo from frontend/public/assets/generated/snapcircle-logo.dim_256x256.png in sidebar header. Highlight active route. Render children content in main area."
+        },
+        {
+          "path": "frontend/src/components/Sidebar.tsx",
+          "operation": "create",
+          "description": "Create desktop sidebar navigation component with links to Home Feed, Explore, Profile, Create Post, Notifications, and logout button. Display logo at top. Use warm design theme with terracotta/amber accent colors for active states."
+        },
+        {
+          "path": "frontend/src/components/BottomNav.tsx",
+          "operation": "create",
+          "description": "Create mobile bottom navigation bar with icon links to Home Feed, Explore, Create Post, Notifications, and Profile. Highlight active route with terracotta accent color."
+        },
+        {
+          "path": "frontend/src/pages/HomePage.tsx",
+          "operation": "create",
+          "description": "Create home feed page that displays posts from followed users. Use PostCard component for each post. Implement pagination with page size 12. Show empty state if user follows no one."
+        },
+        {
+          "path": "frontend/src/pages/ExplorePage.tsx",
+          "operation": "create",
+          "description": "Create explore page that displays all recent posts in a 3-column grid. Use PostCard component. Implement pagination with page size 12. Call getExplore backend method."
+        },
+        {
+          "path": "frontend/src/pages/ProfilePage.tsx",
+          "operation": "create",
+          "description": "Create profile page displaying user avatar, display name, username, bio, follower/following counts, and 3-column post grid. Show Follow/Unfollow button for other users, Edit Profile button for own profile. Make follower/following counts clickable to open list modals."
+        },
+        {
+          "path": "frontend/src/pages/PostDetailPage.tsx",
+          "operation": "create",
+          "description": "Create single post detail page/modal showing full-size image, author info, caption, like button, like count, and comments section. Allow adding new comments. Show comment count and list of comments with author info and timestamps."
+        },
+        {
+          "path": "frontend/src/pages/CreatePostPage.tsx",
+          "operation": "create",
+          "description": "Create page for creating new posts. Include form with image URL input and caption textarea (max 2200 chars). Call createPost backend method. Redirect to profile or home feed after successful creation."
+        },
+        {
+          "path": "frontend/src/pages/NotificationsPage.tsx",
+          "operation": "create",
+          "description": "Create notifications page listing recent activity (likes, comments, new followers). Display notification content, timestamp, and read status. Call getNotifications and markAllRead backend methods. Show newest notifications first."
+        },
+        {
+          "path": "frontend/src/pages/EditProfilePage.tsx",
+          "operation": "create",
+          "description": "Create edit profile page with form fields for display name, bio (max 150 chars), and avatar URL. Pre-populate with current profile data. Call updateProfile backend method. Navigate back to profile page after saving."
+        }
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "summary": "Build Post Card component for displaying posts in feeds and grids",
+      "acceptanceCriteria": [
+        "Like button toggles state optimistically and syncs with backend",
+        "Like count updates in real time after toggling",
+        "Clicking the post image opens the full post view",
+        "Author avatar and username link to the author's profile"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/PostCard.tsx",
+          "operation": "create",
+          "description": "Create PostCard component displaying author avatar, username, post image, like button, comment icon, like count, first comment/caption excerpt, and timestamp. Implement optimistic like toggle calling likePost/unlikePost backend methods. Link author info to profile page. Link image and comment icon to post detail page. Use warm design theme with terracotta accent for interactive elements."
+        },
+        {
+          "path": "frontend/src/hooks/usePosts.ts",
+          "operation": "create",
+          "description": "Create React Query hooks for post operations: useGetHomeFeed, useGetExplore, useGetPost, useGetPostsByUser, useCreatePost, useDeletePost, useLikePost, useUnlikePost. Implement optimistic updates for like/unlike actions."
+        }
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "summary": "Build Profile page UI with follower/following interaction",
+      "acceptanceCriteria": [
+        "Own profile shows Edit Profile button, not Follow button",
+        "Other profiles show Follow/Unfollow button that updates on click",
+        "Post grid is 3-column and clicking a thumbnail opens the post",
+        "Follower/following counts are clickable and open a list modal"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/FollowButton.tsx",
+          "operation": "create",
+          "description": "Create FollowButton component that toggles between Follow and Unfollow states. Call followUser/unfollowUser backend methods. Update follower counts optimistically. Use terracotta accent color for active state."
+        },
+        {
+          "path": "frontend/src/components/FollowerListModal.tsx",
+          "operation": "create",
+          "description": "Create modal component to display list of followers or following. Call getFollowers/getFollowing backend methods. Show user avatars, usernames, and follow buttons. Allow navigation to user profiles."
+        },
+        {
+          "path": "frontend/src/hooks/useFollow.ts",
+          "operation": "create",
+          "description": "Create React Query hooks for follow operations: useFollowUser, useUnfollowUser, useGetFollowers, useGetFollowing, useIsFollowing. Implement optimistic updates for follow/unfollow actions."
+        }
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "summary": "Apply warm editorial visual theme across the entire frontend",
+      "acceptanceCriteria": [
+        "Color palette consistently uses cream backgrounds and terracotta/amber accents",
+        "Typography uses a clean sans-serif font throughout",
+        "Interactive elements (buttons, likes) use accent color on active/hover states",
+        "Cards have subtle shadows with rounded corners for a modern feel"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Update global styles to use warm editorial theme. Set cream/off-white background (#FBF8F3), warm charcoal typography (#2C2C2C), terracotta (#D4765F) and amber (#E8A657) accent colors. Use clean sans-serif font family (Inter or similar). Add CSS variables for theme colors."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Configure Tailwind theme with custom colors: cream background, warm charcoal text, terracotta and amber accent colors. Add custom spacing and shadow utilities for generous whitespace and subtle card shadows. Ensure rounded corners are applied consistently."
+        }
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "summary": "Use generated app logo image in navigation and landing page",
+      "acceptanceCriteria": [
+        "Logo appears in the sidebar header on desktop",
+        "Logo appears in the top bar on mobile",
+        "Logo appears prominently on the landing/login page"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/Sidebar.tsx",
+          "operation": "modify",
+          "description": "Add logo image from frontend/public/assets/generated/snapcircle-logo.dim_256x256.png to the top of the sidebar. Size appropriately for desktop navigation."
+        },
+        {
+          "path": "frontend/src/components/BottomNav.tsx",
+          "operation": "modify",
+          "description": "If space allows, add small logo from frontend/public/assets/generated/snapcircle-logo.dim_256x256.png to mobile top bar area above bottom navigation."
+        },
+        {
+          "path": "frontend/src/pages/LandingPage.tsx",
+          "operation": "modify",
+          "description": "Display logo from frontend/public/assets/generated/snapcircle-logo.dim_256x256.png prominently in the landing page header above the login button."
+        }
+      ]
+    }
+  ]
+}

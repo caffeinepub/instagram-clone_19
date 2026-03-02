@@ -1,0 +1,171 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Social media app similar to Instagram — photo/video sharing platform with feeds, profiles, and social interactions.",
+  "architectural_notes": [
+    "Instagram-like social media app with photo/video sharing as core functionality"
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Minimalist circular logo mark with an abstract camera aperture or sun-burst shape in terracotta and warm amber on a cream background, wordmark 'SnapCircle' in clean sans-serif below (snapcircle-logo.dim_256x256.png)",
+  "existing_features": [
+    {
+      "id": "feature-implement-internet-identity-based-authentication-allowing-users-to-sign-up-log-in-and-log-out-on-first-login-prompt-the-user-to-create-a-profile-username-display-name-bio-avatar-url",
+      "title": "Implement Internet Identity-based authentication allowing users to sign up, log in, and log out. On first login, prompt the user to create a profile (username, display name, bio, avatar URL).",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-the-frontend-app-with-the-following-pages-and-navigation-1-landing-login-page-for-unauthenticated-users-2-home-feed-page-showing-followed-users-posts-3-explore-page-showing-all-recent-posts-in-a-grid-4-profile-page-showing-user-avatar-bio-follower-following-counts-and-a-post-grid-5-single-post-modal-page-with-image-caption-likes-and-comments-6-create-post-page-modal-for-uploading-an-image-url-and-caption-7-notifications-page-listing-recent-activity-8-edit-profile-page-use-a-bottom-navigation-bar-on-mobile-and-a-left-sidebar-on-desktop",
+      "title": "Build the frontend app with the following pages and navigation: (1) Landing/Login page for unauthenticated users, (2) Home Feed page showing followed users' posts, (3) Explore page showing all recent posts in a grid, (4) Profile page showing user avatar, bio, follower/following counts, and a post grid, (5) Single Post modal/page with image, caption, likes, and comments, (6) Create Post page/modal for uploading an image URL and caption, (7) Notifications page listing recent activity, (8) Edit Profile page. Use a bottom navigation bar on mobile and a left sidebar on desktop.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-the-post-card-component-used-in-feeds-and-grids-it-displays-the-author-s-avatar-and-username-the-post-image-a-like-button-toggling-like-unlike-a-comment-icon-the-like-count-the-first-comment-or-caption-excerpt-and-a-timestamp-clicking-the-image-or-comment-icon-opens-the-full-post-view",
+      "title": "Build the Post Card component used in feeds and grids. It displays: the author's avatar and username, the post image, a like button (toggling like/unlike), a comment icon, the like count, the first comment or caption excerpt, and a timestamp. Clicking the image or comment icon opens the full post view.",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-the-profile-page-ui-display-the-user-s-avatar-display-name-username-bio-follower-count-following-count-and-a-grid-of-their-post-thumbnails-3-columns-if-viewing-another-user-s-profile-show-a-follow-unfollow-button-if-viewing-own-profile-show-an-edit-profile-button",
+      "title": "Build the Profile page UI. Display the user's avatar, display name, username, bio, follower count, following count, and a grid of their post thumbnails (3 columns). If viewing another user's profile, show a Follow/Unfollow button. If viewing own profile, show an Edit Profile button.",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-apply-a-warm-editorial-visual-theme-across-the-entire-frontend-use-a-cream-off-white-background-warm-charcoal-typography-terracotta-amber-accent-colors-for-interactive-elements-clean-sans-serif-fonts-generous-whitespace-and-subtle-card-shadows-the-style-should-feel-modern-warm-and-content-forward",
+      "title": "Apply a warm, editorial visual theme across the entire frontend. Use a cream/off-white background, warm charcoal typography, terracotta/amber accent colors for interactive elements, clean sans-serif fonts, generous whitespace, and subtle card shadows. The style should feel modern, warm, and content-forward.",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-use-the-generated-app-logo-image-assets-generated-snapcircle-logo-dim-256x256-png-in-the-top-navigation-bar-and-landing-page-header",
+      "title": "Use the generated app logo image (assets/generated/snapcircle-logo.dim_256x256.png) in the top navigation bar and landing page header.",
+      "reqIds": [
+        "REQ-13"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "User authentication (sign up, login, logout)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "User profile with avatar, bio, and post grid",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Photo/video post creation and upload",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Home feed showing posts from followed users",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Like and comment on posts",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Follow/unfollow other users",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Explore/discover page for browsing content",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "Notifications for likes, comments, and follows",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-10",
+      "summary": "Implement a User Profile data model in the backend storing: principal ID, username (unique), display name, bio (max 150 chars), avatar URL, follower count, following count, and an ordered list of post IDs. Expose CRUD endpoints to get, create, and update profiles.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-11",
+      "summary": "Implement a Post data model in the backend with: post ID, author principal, image URL, optional caption (max 2200 chars), timestamp, like count, comment count, and a list of liker principals. Expose endpoints to create a post, delete own post, get post by ID, and list posts by user.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-12",
+      "summary": "Implement a Follow system in the backend. Users can follow or unfollow other users. Store follower/following relationships. Expose endpoints: followUser, unfollowUser, getFollowers, getFollowing, and isFollowing.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-13",
+      "summary": "Implement a Home Feed endpoint in the backend that returns paginated posts from users that the authenticated caller follows, sorted by recency (newest first), with a page size of 12.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-14",
+      "summary": "Implement Likes and Comments in the backend. Users can like/unlike a post. Comments have: comment ID, author principal, post ID, text (max 300 chars), and timestamp. Expose endpoints: likePost, unlikePost, addComment, deleteComment, getComments.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-15",
+      "summary": "Implement a Notifications system in the backend. Generate notifications for: new like on own post, new comment on own post, and new follower. Store notifications per user (max 50 most recent). Expose endpoints: getNotifications and markAllRead.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-16",
+      "summary": "Implement an Explore endpoint in the backend that returns a paginated list of recent posts from all users (not just followed), sorted by recency, with a page size of 12. This powers the discovery/explore page.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Instagram Clone",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}
